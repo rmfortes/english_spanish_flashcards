@@ -1,6 +1,6 @@
 from peewee import *
 
-db = PostgresqlDatabase('flashcards', user='postgres', password='', host='localhost', port=5432)
+db = SqliteDatabase('flashcards.db')
 
 class BaseModel(Model):
     class Meta:
