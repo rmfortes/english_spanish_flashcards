@@ -1,6 +1,6 @@
 from peewee import *
-
-db = PostgresqlDatabase('flashcards', user='postgres', password='', host='localhost', port=5432)
+from translations import translate, db
+import random
 
 class BaseModel(Model):
     class Meta:
@@ -11,11 +11,6 @@ class Flashcard(BaseModel):
     back = CharField()
     times_correct = IntegerField()
     times_missed = IntegerField()
-
-db.connect()
-
-from translations import translate
-import random
 
 db.drop_tables([Flashcard])
 db.create_tables([Flashcard])
